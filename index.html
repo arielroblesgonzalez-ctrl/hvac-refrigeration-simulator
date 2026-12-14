@@ -184,6 +184,8 @@
     footer { max-width: var(--page-max); width: 100%; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 0.8rem; color: var(--text-muted); }
     footer .btn { min-height: 38px; padding: 8px 14px; font-size: 0.8rem; }
     /* Field readings */
+    .read-grid .field[hidden], .ts-lead[hidden] { display: none; }
+    .ts-lead { font-size: 0.8rem; color: #c4b5fd; margin: -4px 0 10px; }
     .read-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 520px) { .read-grid { grid-template-columns: minmax(0, 1fr); } }
     .field label { display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
@@ -517,12 +519,17 @@
       <div class="card" id="secReadings" hidden>
         <div class="card-head"><h2 data-i18n="frTitle">Field readings vs. theory</h2><button class="x-btn" data-close="readings" aria-label="Close">×</button></div>
         <p class="lead" data-i18n="frLead">Type what the gauges and thermometers show on the real equipment. Uses the application and refrigerant selected above; leave blank what you did not measure.</p>
+        <p class="ts-lead" id="frTsLead" hidden></p>
         <div class="read-grid">
-          <div class="field"><label for="rSuctP"><span data-i18n="frSuctP">Suction pressure</span> <span class="unit u-p"></span></label><input type="number" id="rSuctP" step="any" inputmode="decimal" /></div>
-          <div class="field"><label for="rDiscP"><span data-i18n="frDiscP">Discharge / head pressure</span> <span class="unit u-p"></span></label><input type="number" id="rDiscP" step="any" inputmode="decimal" /></div>
-          <div class="field"><label for="rSuctT"><span data-i18n="frSuctT">Suction line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rSuctT" step="any" inputmode="decimal" /></div>
-          <div class="field"><label for="rLiqT"><span data-i18n="frLiqT">Liquid line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rLiqT" step="any" inputmode="decimal" /></div>
-          <div class="field"><label for="rDiscT"><span data-i18n="frDiscT">Discharge line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rDiscT" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="rSuctP"><span id="lbSuctP">Suction pressure</span> <span class="unit u-p"></span></label><input type="number" id="rSuctP" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="rDiscP"><span id="lbDiscP">Discharge / head pressure</span> <span class="unit u-p"></span></label><input type="number" id="rDiscP" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="rSuctT"><span id="lbSuctT">Suction line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rSuctT" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="rLiqT"><span id="lbLiqT">Liquid line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rLiqT" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="rDiscT"><span id="lbDiscT">Discharge line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rDiscT" step="any" inputmode="decimal" /></div>
+          <div class="field ts-field" hidden><label for="rIntP"><span data-i18n="frIntP">Intermediate pressure</span> <span class="unit u-p"></span></label><input type="number" id="rIntP" step="any" inputmode="decimal" /></div>
+          <div class="field ts-field" hidden><label for="rBoDT"><span data-i18n="frBoDT">Booster discharge line temp.</span> <span class="unit u-t"></span></label><input type="number" id="rBoDT" step="any" inputmode="decimal" /></div>
+          <div class="field ts-field" hidden><label for="rHsST"><span data-i18n="frHsST">High-stage suction temp.</span> <span class="unit u-t"></span></label><input type="number" id="rHsST" step="any" inputmode="decimal" /></div>
+          <div class="field ts-field" hidden><label for="rIcLT"><span data-i18n="frIcLT">Liquid out of intercooler coil</span> <span class="unit u-t"></span></label><input type="number" id="rIcLT" step="any" inputmode="decimal" /></div>
         </div>
         <div class="row">
           <button class="btn ghost" id="rClear" data-i18n="frClear">Clear readings</button>
@@ -668,6 +675,15 @@
         frTitle: "Field readings vs. theory",
         frLead: "Type what the gauges and thermometers show on the real equipment. Uses the application and refrigerant selected above; leave blank what you did not measure.",
         frSuctP: "Suction pressure", frDiscP: "Discharge / head pressure", frSuctT: "Suction line temp.", frLiqT: "Liquid line temp.", frDiscT: "Discharge line temp.",
+        frSuctP2: "Booster suction pressure (low)", frDiscP2: "High-stage discharge / head pressure", frSuctT2: "Booster suction line temp.", frLiqT2: "Liquid line temp. (condenser outlet)", frDiscT2: "High-stage discharge line temp.",
+        frIntP: "Intermediate pressure", frBoDT: "Booster discharge line temp.", frHsST: "High-stage suction temp.", frIcLT: "Liquid out of intercooler coil",
+        frTsLead: "Two-stage view: two compressors share one intermediate pressure (booster discharge = high-stage suction = intercooler). Read it at the intercooler or either compressor.",
+        rRatioAll: "Overall ratio (low → head)", dDischHs: "<strong>Hot high-stage discharge line:</strong> check high-stage oil cooling, intermediate pressure (a low value raises the high-stage ratio) and the condenser; sustained values above ~225 °F / 107 °C damage the oil.", rIntP: "Intermediate pressure", rIntSat: "Intermediate saturation", rRatioBo: "Booster ratio", rRatioHs: "High-stage ratio", rDischBo: "Booster discharge", rDischHs: "High-stage discharge", rHsSh: "High-stage suction superheat", rIcLiq: "Intercooler coil outlet", rIcApp: "Coil approach (outlet − int. sat.)",
+        dIntHigh: "<strong>Intermediate pressure higher than expected:</strong> the high stage is short of capacity versus the booster plus any intermediate side loads; the high stage then runs a higher ratio and hotter discharge.",
+        dIntLow: "<strong>Intermediate pressure lower than expected:</strong> the high stage has more capacity than the booster delivers (or the booster is unloaded); the booster then carries most of the ratio and runs hotter.",
+        dHsSh: "<strong>High-stage suction superheated:</strong> booster gas is not fully desuperheated in the intercooler; low liquid level, a feed-valve or level-control fault, or a damaged dip tube.",
+        dIcApp: "<strong>Intercooler coil outlet too warm:</strong> the subcooling coil is not doing its job; coil uncovered by low level, oil logged in the vessel or a fouled coil.",
+        dBoDisch: "<strong>Hot booster discharge:</strong> booster ratio too high (intermediate pressure high) or high suction superheat; check booster oil cooling or liquid injection.",
         frClear: "Clear readings",
         frEmpty: "Enter at least one pressure to compare with theory.",
         thParam: "Parameter", thTheory: "Theory", thField: "Field", thDiff: "Deviation",
@@ -785,6 +801,15 @@
         frTitle: "Lecturas de campo vs. teoría",
         frLead: "Escribe lo que marcan los manómetros y termómetros en el equipo real. Usa el régimen y refrigerante seleccionados arriba; deja en blanco lo que no hayas medido.",
         frSuctP: "Presión de succión", frDiscP: "Presión de descarga / alta", frSuctT: "Temp. línea de succión", frLiqT: "Temp. línea de líquido", frDiscT: "Temp. línea de descarga",
+        frSuctP2: "Presión de succión del booster (baja)", frDiscP2: "Presión de descarga de la etapa de alta", frSuctT2: "Temp. línea de succión del booster", frLiqT2: "Temp. línea de líquido (salida del condensador)", frDiscT2: "Temp. línea de descarga de la etapa de alta",
+        frIntP: "Presión intermedia", frBoDT: "Temp. línea de descarga del booster", frHsST: "Temp. succión de la etapa de alta", frIcLT: "Líquido a la salida del serpentín del intercooler",
+        frTsLead: "Vista en dos etapas: los dos compresores comparten una presión intermedia (descarga del booster = succión de la etapa de alta = intercooler). Léela en el intercooler o en cualquiera de los dos compresores.",
+        rRatioAll: "Relación global (baja → alta)", dDischHs: "<strong>Línea de descarga de la etapa de alta caliente:</strong> revisar el enfriamiento de aceite de la etapa de alta, la presión intermedia (si está baja sube la relación de alta) y el condensador; valores sostenidos sobre ~225 °F / 107 °C dañan el aceite.", rIntP: "Presión intermedia", rIntSat: "Saturación intermedia", rRatioBo: "Relación booster", rRatioHs: "Relación etapa de alta", rDischBo: "Descarga booster", rDischHs: "Descarga etapa de alta", rHsSh: "Superheat succión etapa de alta", rIcLiq: "Salida del serpentín del intercooler", rIcApp: "Aproximación del serpentín (salida − sat. int.)",
+        dIntHigh: "<strong>Presión intermedia mayor a la esperada:</strong> a la etapa de alta le falta capacidad frente al booster más las cargas intermedias; entonces la etapa de alta trabaja con más relación y descarga más caliente.",
+        dIntLow: "<strong>Presión intermedia menor a la esperada:</strong> la etapa de alta tiene más capacidad de la que entrega el booster (o el booster está descargado); entonces el booster carga con casi toda la relación y calienta más.",
+        dHsSh: "<strong>Succión de la etapa de alta sobrecalentada:</strong> el gas del booster no se desobrecalienta por completo en el intercooler; nivel de líquido bajo, falla de la válvula de alimentación o del control de nivel, o tubo sumergido dañado.",
+        dIcApp: "<strong>Salida del serpentín del intercooler muy caliente:</strong> el serpentín de subenfriamiento no está trabajando; serpentín descubierto por nivel bajo, aceite acumulado en el recipiente o serpentín sucio.",
+        dBoDisch: "<strong>Descarga del booster caliente:</strong> relación del booster muy alta (presión intermedia alta) o superheat de succión alto; revisar enfriamiento de aceite o inyección de líquido del booster.",
         frClear: "Borrar lecturas",
         frEmpty: "Ingresa al menos una presión para comparar con la teoría.",
         thParam: "Parámetro", thTheory: "Teoría", thField: "Campo", thDiff: "Desviación",
@@ -1172,6 +1197,26 @@
       dHighSuct: {
         en: ["<b>Check:</b> heat load (doors open, warm product loaded), TXV overfeeding (loose bulb), hot-gas bypass stuck open and compressor unloaders."],
         es: ["<b>Revisar:</b> carga térmica (puertas abiertas, producto caliente), TXV sobrealimentando (bulbo suelto), bypass de gas caliente abierto y descargadores del compresor."]
+      },
+      dIntHigh: {
+        en: ["<b>Check:</b> high-stage capacity (slide valve / unloaders, a compressor off), intermediate side loads added since design, and the high-stage suction strainer.", "<b>Then:</b> recompute both ratios with the measured intermediate pressure; the hotter stage needs attention first."],
+        es: ["<b>Revisar:</b> capacidad de la etapa de alta (slide valve / descargadores, un compresor apagado), cargas intermedias agregadas desde el diseño y el filtro de succión de la etapa de alta.", "<b>Luego:</b> recalcular ambas relaciones con la presión intermedia medida; la etapa más caliente se atiende primero."]
+      },
+      dIntLow: {
+        en: ["<b>Check:</b> booster capacity (unloaded, a compressor off, worn valves) and high-stage capacity control setpoint (it may be pulling the intermediate down).", "<b>Watch:</b> booster discharge temperature, which rises as its ratio grows."],
+        es: ["<b>Revisar:</b> capacidad del booster (descargado, un compresor apagado, válvulas gastadas) y el setpoint de control de capacidad de la etapa de alta (puede estar bajando la intermedia).", "<b>Vigilar:</b> la temperatura de descarga del booster, que sube al crecer su relación."]
+      },
+      dHsSh: {
+        en: ["<b>Check:</b> intercooler liquid level (sight glass / level transmitter), the level switch, solenoid and hand expansion valve of the feed line.", "<b>Check:</b> the booster dip tube outlet is below the liquid level.", "<b>Safety:</b> do not raise the level blindly; confirm the high-level cutout works first."],
+        es: ["<b>Revisar:</b> nivel de líquido del intercooler (visor / transmisor de nivel), el interruptor de nivel, la solenoide y la válvula de expansión manual de la línea de alimentación.", "<b>Revisar:</b> que la salida del tubo sumergido del booster quede bajo el nivel de líquido.", "<b>Seguridad:</b> no subir el nivel a ciegas; confirmar primero que el corte por alto nivel funciona."]
+      },
+      dIcApp: {
+        en: ["<b>Check:</b> liquid level covers the coil; drain oil from the intercooler (oil in ammonia sinks and insulates the coil).", "<b>Plan:</b> if level and oil are fine, inspect or clean the coil at the next shutdown."],
+        es: ["<b>Revisar:</b> que el nivel de líquido cubra el serpentín; drenar aceite del intercooler (en amoníaco el aceite se va al fondo y aísla el serpentín).", "<b>Planificar:</b> si el nivel y el aceite están bien, inspeccionar o limpiar el serpentín en la próxima parada."]
+      },
+      dBoDisch: {
+        en: ["<b>Check:</b> measured intermediate pressure (a high value raises the booster ratio), booster suction superheat and its oil cooling / liquid injection."],
+        es: ["<b>Revisar:</b> presión intermedia medida (si está alta sube la relación del booster), superheat de succión del booster y su enfriamiento de aceite / inyección de líquido."]
       },
       frOk: {
         en: ["<b>Keep it as a baseline:</b> repeat the same readings every month and watch the trend; small drifts show up long before a failure."],
@@ -1586,6 +1631,11 @@
       dLowHead: W("Too low a head pressure starves the expansion valve, which needs pressure difference to feed.", "Una presión de alta demasiado baja deja sin alimentación a la válvula de expansión, que necesita diferencia de presión.", ['txv', 'hbRef']),
       dComp: W("Suction high and head low at the same time means the compressor is not pumping: internal leakage.", "Succión alta y descarga baja a la vez significa que el compresor no está bombeando: fuga interna.", ['comp']),
       dHighSuct: W("High suction means more heat than design or overfeeding.", "Succión alta significa más calor que el de diseño o sobrealimentación.", ['txv', 'hbRef']),
+      dIntHigh: W("The intermediate pressure settles where booster flow (plus side loads) equals what the high stage can pump; a high value means the high stage is the bottleneck.", "La presión intermedia se estabiliza donde el caudal del booster (más las cargas intermedias) iguala lo que puede bombear la etapa de alta; un valor alto indica que la etapa de alta es el cuello de botella.", ['stoecker', 'hbRef']),
+      dIntLow: W("A low intermediate pressure shifts the ratio onto the booster, raising its discharge temperature and cutting its volumetric efficiency.", "Una presión intermedia baja pasa la relación al booster, sube su temperatura de descarga y baja su eficiencia volumétrica.", ['stoecker', 'hbRef']),
+      dHsSh: W("The intercooler should deliver saturated vapor to the high stage; superheat there means the desuperheating bath is not working.", "El intercooler debe entregar vapor saturado a la etapa de alta; superheat ahí significa que el baño de desobrecalentamiento no está funcionando.", ['stoecker', 'hbRef', 'iiar2']),
+      dIcApp: W("A closed-coil intercooler normally cools the liquid to within about 10 °F of the intermediate saturation; a larger approach means lost subcooling and capacity.", "Un intercooler de serpentín cerrado normalmente enfría el líquido a unos 10 °F de la saturación intermedia; una aproximación mayor significa subenfriamiento y capacidad perdidos.", ['stoecker', 'hbRef']),
+      dBoDisch: W("Booster discharge rises with its own ratio; an unexpectedly hot booster usually traces back to the intermediate pressure.", "La descarga del booster sube con su propia relación; un booster inesperadamente caliente suele deberse a la presión intermedia.", ['stoecker', 'comp']),
       frOk: W("Consistent readings are valuable: they become the equipment's healthy baseline.", "Las lecturas coherentes son valiosas: se convierten en la línea base sana del equipo.", ['hbRef']),
       recTwoStage: W("Splitting compression in two stages with an intercooler keeps each stage near its best efficiency and cools the gas between stages. It pays back only in low-temperature duty with a high overall ratio; in comfort, chillers or medium temperature the ratio is low and one stage is the right choice.", "Dividir la compresión en dos etapas con intercooler mantiene cada etapa cerca de su mejor eficiencia y enfría el gas entre etapas. Solo se justifica en baja temperatura con una relación global alta; en confort, chillers o media temperatura la relación es baja y lo correcto es una etapa.", ['stoecker', 'hbRef', 'iiar2', 'comp']),
       recCooling: W("When the ratio is fine but the refrigerant runs hot (ammonia, CO₂), cooling the compressor is cheaper than adding a stage.", "Cuando la relación es buena pero el refrigerante calienta mucho (amoníaco, CO₂), enfriar el compresor es más barato que agregar una etapa.", ['stoecker', 'comp']),
@@ -1821,7 +1871,7 @@
     }
 
     // ---------------- Field readings ----------------
-    const RIDS = ['rSuctP', 'rDiscP', 'rSuctT', 'rLiqT', 'rDiscT'];
+    const RIDS = ['rSuctP', 'rDiscP', 'rSuctT', 'rLiqT', 'rDiscT', 'rIntP', 'rBoDT', 'rHsST', 'rIcLT'];
     const num = id => { const v = $(id).value.trim(); return v === '' ? null : parseFloat(v); };
 
     function readFieldValues() {
@@ -1829,13 +1879,23 @@
       const sp = num('rSuctP'), dp = num('rDiscP'), st = num('rSuctT'), lt = num('rLiqT'), dt = num('rDiscT');
       return {
         suctPsia: sp === null ? null : inPsia(sp), discPsia: dp === null ? null : inPsia(dp),
-        suctF: st === null ? null : inF(st), liqF: lt === null ? null : inF(lt), dischF: dt === null ? null : inF(dt)
+        suctF: st === null ? null : inF(st), liqF: lt === null ? null : inF(lt), dischF: dt === null ? null : inF(dt),
+        // two-stage readings count only while the two-stage view is shown
+        ...(tsActive(computeCycle()) ? (() => { const ip = num('rIntP'), bt = num('rBoDT'), ht = num('rHsST'), it = num('rIcLT');
+          return { intPsia: ip === null ? null : inPsia(ip), boDischF: bt === null ? null : inF(bt), hsSuctF: ht === null ? null : inF(ht), icLiqF: it === null ? null : inF(it) }; })() : {})
       };
     }
 
     function updateReadings() {
       const t = T(), c = computeCycle(), f = readFieldValues();
-      if (f.suctPsia === null && f.discPsia === null) { $('frTable').innerHTML = ''; renderAlerts($('frAlerts'), [{ key: 'frEmpty', cls: '', html: t.frEmpty }]); return; }
+      const two = tsActive(c), s2 = two ? twoStageCalc(c) : null;
+      document.querySelectorAll('.ts-field').forEach(el => el.hidden = !two);
+      $('frTsLead').hidden = !two;
+      $('frTsLead').textContent = two ? t.frTsLead : '';
+      // two-stage: fields follow the cycle (low → intermediate → high, then temperatures stage by stage)
+      ['rSuctP', 'rIntP', 'rDiscP', 'rSuctT', 'rBoDT', 'rHsST', 'rDiscT', 'rLiqT', 'rIcLT'].forEach((id, i) => $(id).closest('.field').style.order = two ? i : '');
+      [['lbSuctP', 'frSuctP'], ['lbDiscP', 'frDiscP'], ['lbSuctT', 'frSuctT'], ['lbLiqT', 'frLiqT'], ['lbDiscT', 'frDiscT']].forEach(([id, k]) => $(id).textContent = t[two ? k + '2' : k]);
+      if (f.suctPsia === null && f.discPsia === null && !(two && f.intPsia !== null)) { $('frTable').innerHTML = ''; renderAlerts($('frAlerts'), [{ key: 'frEmpty', cls: '', html: t.frEmpty }]); return; }
 
       const rows = [];
       const fEvap = f.suctPsia !== null ? getSatTempF(state.ref, f.suctPsia) : null;
@@ -1854,12 +1914,35 @@
       }
       if (fSh !== null) rows.push([t.rSh, formatDelta(c.shF), formatDelta(fSh), signed(fSh - c.shF), Math.abs(fSh - c.shF) > 6 ? 'bad' : 'good']);
       if (fSc !== null) rows.push([t.rSc, formatDelta(c.scF), formatDelta(fSc), signed(fSc - c.scF), Math.abs(fSc - c.scF) > 5 ? 'bad' : 'good']);
+      const ratioRow = (label, th, fr) => [label, th.toFixed(2), fr.toFixed(2), (Math.abs(fr - th) < 0.005 ? '' : fr - th >= 0 ? '+' : '−') + Math.abs(fr - th).toFixed(2), Math.abs(fr - th) / th > 0.2 ? 'bad' : 'good'];
+      let fInt = null, fHsSh = null, fIcApp = null;
+      if (two) {
+        if (f.intPsia !== null) {
+          fInt = getSatTempF(state.ref, f.intPsia);
+          rows.push([t.rIntP, formatPress(s2.pi), ...devP(s2.pi, f.intPsia)]);
+          rows.push([t.rIntSat, formatTemp(s2.ti), ...devT(s2.ti, fInt, 8)]);
+          if (f.suctPsia !== null) rows.push(ratioRow(t.rRatioBo, s2.r1, f.intPsia / f.suctPsia));
+          if (f.discPsia !== null) rows.push(ratioRow(t.rRatioHs, s2.r2, f.discPsia / f.intPsia));
+        }
+        if (f.boDischF !== null) rows.push([t.rDischBo, formatTemp(s2.d1), formatTemp(f.boDischF), signed(f.boDischF - s2.d1), f.boDischF > 225 ? 'bad' : 'good']);
+        const intSat = fInt !== null ? fInt : s2.ti;
+        if (f.hsSuctF !== null) { fHsSh = f.hsSuctF - intSat; rows.push([t.rHsSh, formatDelta(2), formatDelta(Math.max(0, fHsSh)), signed(fHsSh - 2), fHsSh > 15 ? 'bad' : 'good']); }
+        if (f.icLiqF !== null) {
+          fIcApp = f.icLiqF - intSat;
+          rows.push([t.rIcLiq, formatTemp(s2.liqOut), formatTemp(f.icLiqF), signed(f.icLiqF - s2.liqOut), fIcApp > 20 ? 'bad' : 'good']);
+          rows.push([t.rIcApp, formatDelta(s2.liqOut - s2.ti), formatDelta(Math.max(0, fIcApp)), signed(fIcApp - (s2.liqOut - s2.ti)), fIcApp > 20 ? 'bad' : 'good']);
+        }
+      }
       if (f.suctPsia !== null && f.discPsia !== null) {
         const fr = f.discPsia / f.suctPsia;
-        rows.push([t.rRatio, c.ratio.toFixed(2), fr.toFixed(2), (fr - c.ratio >= 0 ? '+' : '−') + Math.abs(fr - c.ratio).toFixed(2), Math.abs(fr - c.ratio) / c.ratio > 0.2 ? 'bad' : 'good']);
+        rows.push([two ? t.rRatioAll : t.rRatio, c.ratio.toFixed(2), fr.toFixed(2), (Math.abs(fr - c.ratio) < 0.005 ? '' : fr - c.ratio >= 0 ? '+' : '−') + Math.abs(fr - c.ratio).toFixed(2), Math.abs(fr - c.ratio) / c.ratio > 0.2 ? 'bad' : 'good']);
       }
-      if (f.dischF !== null) rows.push([t.rDisch, formatTemp(c.dischF), formatTemp(f.dischF), signed(f.dischF - c.dischF), f.dischF > 225 ? 'bad' : 'good']);
+      if (f.dischF !== null) { const th = two ? s2.d2 : c.dischF; rows.push([two ? t.rDischHs : t.rDisch, formatTemp(th), formatTemp(f.dischF), signed(f.dischF - th), f.dischF > 225 ? 'bad' : 'good']); }
 
+      if (two) {
+        const rank = [t.kLow, t.rEvapSat, t.rIntP, t.rIntSat, t.kHigh, t.rCondSat, t.rSh, t.rSc, t.rRatioBo, t.rRatioHs, t.rRatioAll, t.rDischBo, t.rDischHs, t.rHsSh, t.rIcLiq, t.rIcApp];
+        rows.sort((a, b) => rank.indexOf(a[0]) - rank.indexOf(b[0]));
+      }
       const table = document.createElement('table');
       table.className = 'cmp';
       table.innerHTML = `<thead><tr><th>${t.thParam}</th><th>${t.thTheory}</th><th>${t.thField}</th><th>${t.thDiff}</th></tr></thead><tbody>` +
@@ -1883,7 +1966,14 @@
       }
       if (highHead && fSc !== null && fSc > c.scF + 5) msgs.push(['warn', t.dOvercharge, 'dOvercharge']);
       else if (highHead) msgs.push(['warn', t.dCondAir, 'dCondAir']);
-      if (f.dischF !== null && f.dischF > 225) msgs.push(['danger', t.dDisch, 'dDisch']);
+      if (f.dischF !== null && f.dischF > 225) msgs.push(['danger', two ? t.dDischHs : t.dDisch, 'dDisch']);
+      if (two) {
+        if (fInt !== null && fInt > s2.ti + 8) msgs.push(['warn', t.dIntHigh, 'dIntHigh']);
+        if (fInt !== null && fInt < s2.ti - 8) msgs.push(['warn', t.dIntLow, 'dIntLow']);
+        if (fHsSh !== null && fHsSh > 15) msgs.push(['warn', t.dHsSh, 'dHsSh']);
+        if (fIcApp !== null && fIcApp > 20) msgs.push(['warn', t.dIcApp, 'dIcApp']);
+        if (f.boDischF !== null && f.boDischF > 225) msgs.push(['danger', t.dBoDisch, 'dBoDisch']);
+      }
       const anyBad = rows.some(r => r[4] === 'bad');
       if (!anyBad && msgs.every(m => m[0] === '')) msgs.push(['ok', t.frOk, 'frOk']);
       renderAlerts($('frAlerts'), msgs.map(m => ({ key: m[2], cls: m[0], html: m[1] })));
@@ -1891,7 +1981,7 @@
     function devP(th, fv) {
       const d = fv - th;
       const s = state.metric ? `${(Math.abs(d) * 0.0689476).toFixed(1)} bar` : `${Math.round(Math.abs(d))} psi`;
-      return [formatPress(fv), (d >= 0 ? '+' : '−') + s, Math.abs(d) / th > 0.12 ? 'bad' : 'good'];
+      return [formatPress(fv), (parseFloat(s) === 0 ? '' : d >= 0 ? '+' : '−') + s, Math.abs(d) / th > 0.12 ? 'bad' : 'good'];
     }
     function signed(dF) {
       const s = formatDelta(Math.abs(dF));
@@ -1900,8 +1990,8 @@
 
     function convertInputs(toMetric) {
       const conv = (id, fn) => { const v = num(id); if (v !== null && !isNaN(v)) $(id).value = +fn(v).toFixed(1); };
-      ['rSuctP', 'rDiscP'].forEach(id => conv(id, v => toMetric ? v * 0.0689476 : v / 0.0689476));
-      ['rSuctT', 'rLiqT', 'rDiscT'].forEach(id => conv(id, v => toMetric ? (v - 32) * 5 / 9 : v * 9 / 5 + 32));
+      ['rSuctP', 'rDiscP', 'rIntP'].forEach(id => conv(id, v => toMetric ? v * 0.0689476 : v / 0.0689476));
+      ['rSuctT', 'rLiqT', 'rDiscT', 'rBoDT', 'rHsST', 'rIcLT'].forEach(id => conv(id, v => toMetric ? (v - 32) * 5 / 9 : v * 9 / 5 + 32));
     }
 
     // ---------------- Language ----------------
@@ -2022,7 +2112,7 @@
       try {
         await backend.add(id, {
           text, name: $('qName').value.trim(), area: $('qArea').value.trim(), status: 'open', created: Date.now(), lang: state.lang,
-          sim: { mode: state.mode, ref: state.ref, condF: +condSlider.value, shF: +shSlider.value, scF: +scSlider.value },
+          sim: { mode: state.mode, ref: state.ref, condF: +condSlider.value, shF: +shSlider.value, scF: +scSlider.value, view: state.view },
           field
         });
         $('qText').value = '';
@@ -2124,7 +2214,8 @@
         simulator_alerts: textOf('#techAlerts .alert-msg'),
         technology_recommendations: lastRecs.length ? lastRecs.map(x => x.data) : 'none needed for these conditions',
         field_readings: hasField ? {
-          measured: { suction_pressure: both.press(f.suctPsia), discharge_pressure: both.press(f.discPsia), suction_line_temperature: both.temp(f.suctF), liquid_line_temperature: both.temp(f.liqF), discharge_line_temperature: both.temp(f.dischF) },
+          measured: { suction_pressure: both.press(f.suctPsia), discharge_pressure: both.press(f.discPsia), suction_line_temperature: both.temp(f.suctF), liquid_line_temperature: both.temp(f.liqF), discharge_line_temperature: both.temp(f.dischF),
+            ...(f.intPsia !== undefined ? { intermediate_pressure: both.press(f.intPsia), booster_discharge_line_temperature: both.temp(f.boDischF), high_stage_suction_temperature: both.temp(f.hsSuctF), intercooler_coil_liquid_out: both.temp(f.icLiqF) } : {}) },
           comparison_vs_theory: fieldRows,
           diagnosis_hints: textOf('#frAlerts .alert-msg')
         } : "none entered",
